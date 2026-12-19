@@ -15,7 +15,25 @@ manifest for chain of custody.
 | 07 | `07_eventlogs/` | Security, System, PowerShell, Sysmon, Task Scheduler and RDP logs as `.evtx` |
 | 08 | `manifest.csv` | SHA-256 of every collected file; record its own hash on the custody form |
 
-## Usage
+## When to use it
+
+- **An alert fires on a Windows host** (EDR, SIEM, user report) and you must capture what is happening *now*, before the host is isolated, rebooted or re-imaged.
+- **You cannot deploy a full agent** (no Velociraptor or EDR on that host) but you can run PowerShell as administrator.
+- **Scoping**: run it on the first host and on neighbours to see whether the same process, task or connection appears elsewhere.
+
+Do not use it instead of a memory capture or a disk image. It is the quick first step, not the full acquisition.
+
+## How to use it, step by step
+
+1. **Prepare.** Copy the script to a clean USB drive or a share. Write down the case number, host and your name.
+2. **Memory first, if needed.** Capture RAM with WinPmem or DumpIt before anything else.
+3. **Run it** from an elevated PowerShell, with output on the external drive:
+   `.\Invoke-LiveResponse.ps1 -OutputRoot E:\IR`
+4. **Record the hash** printed at the end (the hash of `manifest.csv`) on your chain-of-custody form.
+5. **Isolate the host** only after the collection is finished.
+6. **Analyse** on your workstation, not on the suspect host (see the tips below). Start with network → processes → persistence.
+
+## Commands
 
 From an elevated PowerShell prompt, writing to external media or a share, never to the suspect disk:
 
@@ -44,6 +62,10 @@ The output folder is named `<HOST>_<UTC timestamp>`, so several hosts can be col
 - In `05_scheduled_tasks.csv` and `05_run_keys.csv`, look for paths in `AppData`, `ProgramData`, `Temp` or
   `Users\Public`, and encoded PowerShell.
 - Load the `.evtx` files into Hayabusa or Chainsaw for a first timeline.
+
+## Related tools
+
+For real cases at scale, use KAPE, Velociraptor, CyLR or DFIR-ORC. This script covers the same first-response logic in one readable file and was built to understand what those tools collect and why.
 
 ## Status
 
