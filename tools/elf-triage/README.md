@@ -15,7 +15,29 @@ Why it exists: IoT malware is compiled for many architectures, so it often won't
 sandbox. Static triage still gives an analyst the architecture, the packing state and the network
 indicators to pivot on within seconds.
 
-## Usage
+## When to use it
+
+- **An unknown file is found on a Linux server, router, NAS or camera** during an incident, and you need to know quickly what it is.
+- **A sample arrives from a colleague, a ticket or a threat-intel feed** and you must decide whether it needs deeper analysis.
+- **Many samples at once** (e.g. everything dropped in `/tmp` on several devices): folder mode gives one CSV line per file.
+- **Before sandboxing**: the architecture field tells you which emulator (ARM, MIPS…) the sample needs.
+
+Do not use it as a verdict engine. It gives leads; confirm with VirusTotal/MalwareBazaar, YARA, capa or dynamic analysis.
+
+## How to use it, step by step
+
+1. **Isolate.** Copy the sample to an analysis VM with no network access. Never run it.
+2. **Triage.** `python elf_triage.py sample.bin`
+3. **Read the report from top to bottom:**
+   - *Hashes*: search the SHA-256 on VirusTotal or MalwareBazaar. Known family? You may stop here.
+   - *Architecture*: tells you which devices are targeted (ARM/MIPS → routers, cameras).
+   - *Packing*: UPX found → `upx -d` on a copy and triage again. High entropy without UPX → custom packer, needs dynamic analysis.
+   - *Network indicators*: probable C2 servers. Block them and search for them in firewall, proxy and DNS logs.
+   - *Behaviour hints*: describe what the bot is likely to do (download, persist, kill rivals, DDoS).
+4. **Act.** Put the indicators into your SIEM search or blocklist, and note them in the case.
+5. **Record.** Save the JSON (`--json > report.json`) with the case evidence.
+
+## Commands
 
 ```bash
 python elf_triage.py sample.elf                    # Markdown report
@@ -80,6 +102,10 @@ python -m pytest -q tests
 The tests build synthetic headers for ARM, MIPS, PowerPC, SuperH, SPARC and m68k, check UPX and entropy
 detection, indicator extraction and the image output, and compile the harmless test program when `gcc`
 is available.
+
+## Related tools
+
+On real cases also use `file`, `readelf`, Detect It Easy, FLOSS, capa and YARA. This tool puts the first answers in one report and was built to understand what those tools look at.
 
 ## Limitations
 
