@@ -1,10 +1,23 @@
-# Digital-Forensics
-Introduction To Digital Forensics
+# Digital forensics: investigations, tools and techniques (talk)
 
-This presentation provides an in-depth introduction to the field of Digital Forensics (DF) and its relevance in today's digital landscape. 
+Slides of a talk I gave introducing digital forensics to IT and security practitioners.
+<!-- TODO: add where and when you gave it (event, OWASP Algiers / CSA chapter meetup, date). -->
 
-It covers various aspects of DF, including its users, the distinction between volatile and non-volatile data, the role of a First Responder, the steps involved in Digital Forensics processes, and strategies for defeating Anti-Forensics Techniques. 
+📄 [Slides (PDF, 31 pages)](Digital%20Forensics%20Presentation.pdf)
 
-Additionally, the presentation delves into the tools used in DF, both hardware and software solutions, and explores essential techniques like Disk Imaging and Memory Analysis. 
+## What it covers
 
-Whether you're a beginner exploring the world of DF or a seasoned professional looking to enhance your knowledge, this presentation offers valuable insights into the fundamentals and advanced practices of Digital Forensics.
+| Part | Content |
+| --- | --- |
+| Foundations | What DF is (identify, preserve, analyse, report); its fields: disk/OS, memory, network, mobile, reverse engineering |
+| The investigation | Pre-investigation, investigation and post-investigation phases; challenges (speed, anonymity, volatility, size, anti-forensics, jurisdiction) |
+| Volatility | Volatile vs non-volatile data and the order of volatility |
+| First responder | Tool kit, securing the scene, identifying and preserving evidence, documentation |
+| Questions every investigation answers | Was the system compromised? How, when, why? Malware, persistence, lateral movement, root cause, data access, exfiltration |
+| Tools | Hardware (write blocker, Faraday bag, imager) and software (Autopsy, SIFT, Volatility, FTK Imager, Wireshark) |
+| Acquisition | Live vs static acquisition, what to image, what an image contains (metadata, hashes, split files, compression) |
+| Memory forensics | Memory dumping (DumpIt and others) and what memory holds: connections, processes, DLLs, injected code, keys |
+
+## Audience
+
+IT staff and junior analysts who need a map of the discipline before hands-on work.
