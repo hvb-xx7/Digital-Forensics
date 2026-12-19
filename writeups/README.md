@@ -10,6 +10,15 @@ Every write-up follows [TEMPLATE.md](TEMPLATE.md).
 | --- | --- | --- | --- | --- |
 | 01 | | | | planned |
 
+## How I work a lab
+
+1. Read the scenario and write the questions before touching the evidence.
+2. Hash the evidence files and note the tools and versions used.
+3. Build the timeline first, then answer each question with the artefact that proves it.
+4. Extract indicators and map each step to MITRE ATT&CK.
+5. Write the detection that would have caught it (Sigma or SPL), and test it if the lab provides logs.
+6. Fill in the template the same day, while the reasoning is fresh.
+
 ## Lab backlog
 
 Public labs chosen to cover the main evidence types an L2 analyst meets:
